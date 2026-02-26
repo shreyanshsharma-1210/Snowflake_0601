@@ -81,12 +81,12 @@ export const FloatingSidebar = ({
       icon: FileText,
       href: "/dashboard/clinical-profile",
     },
-    {
-      id: "exercise",
-      label: "Exercise",
-      icon: Cpu,
-      href: "/dashboard/exercise-guidance",
-    },
+    // {
+    //   id: "exercise",
+    //   label: "Exercise",
+    //   icon: Cpu,
+    //   href: "/dashboard/exercise-guidance",
+    // },
     {
       id: "miband",
       label: "Mi Band 4",

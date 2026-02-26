@@ -20,6 +20,7 @@ import GoodGymExerciseGuidance from "./pages/GoodGymExerciseGuidance";
 import NotFound from "./pages/NotFound";
 import DoctorCategories from "./pages/DoctorCategories";
 import DoctorsByCategory from "./pages/Doctors";
+import JanAushadhiFinder from "./pages/JanAushadhiFinder";
 import AmbulanceServices from "./pages/AmbulanceServices";
 import MiBand from "./pages/MiBand";
 import MiBandDetail from "./pages/MiBandDetailEnhanced";
@@ -102,6 +103,7 @@ const App = () => (
               />
               <Route path="/dashboard/doctor-categories" element={<DoctorCategories />} />
               <Route path="/dashboard/doctors/:category" element={<DoctorsByCategory />} />
+              <Route path="/dashboard/jan-aushadhi-finder" element={<JanAushadhiFinder />} />
               <Route
                 path="/dashboard/ambulance-services"
                 element={<AmbulanceServices />}

@@ -901,7 +901,33 @@ export default function Chatbot() {
   ];
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messagesEndRef.current) {
+      try {
+        // Method 1: scrollIntoView
+        messagesEndRef.current.scrollIntoView({ 
+          behavior: "smooth",
+          block: "end",
+          inline: "nearest"
+        });
+        
+        // Fallback: Direct scroll
+        setTimeout(() => {
+          if (messagesEndRef.current) {
+            const container = messagesEndRef.current.parentElement;
+            if (container) {
+              container.scrollTop = container.scrollHeight;
+            }
+          }
+        }, 100);
+      } catch (error) {
+        console.warn('Scroll to bottom failed:', error);
+        // Final fallback
+        const container = messagesEndRef.current.parentElement;
+        if (container) {
+          container.scrollTop = container.scrollHeight;
+        }
+      }
+    }
   };
 
   useEffect(() => {

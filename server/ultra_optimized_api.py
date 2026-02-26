@@ -13,7 +13,6 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from typing import Dict
-import threading
 import time
 from datetime import datetime
 from collections import deque

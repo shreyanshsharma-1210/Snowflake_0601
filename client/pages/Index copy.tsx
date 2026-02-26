@@ -75,14 +75,43 @@ export default function Index() {
     return unsubscribe;
   }, [scrollY, currentSection]);
 
-  // Smooth scroll to section function
+  // Smooth scroll to section function with header offset
   const scrollToSection = (sectionId: string) => {
+    console.log('Scrolling to:', sectionId); // Debug log
     const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
+    
+    if (!element) {
+      console.error('Element not found:', sectionId);
+      return;
+    }
+
+    console.log('Element found, scrolling...');
+    
+    const headerOffset = 80; // Height of sticky nav
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+    console.log('Scroll to position:', offsetPosition);
+
+    // Try multiple scroll methods for maximum compatibility
+    try {
+      // Method 1: Modern smooth scroll
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
       });
+      
+      // Fallback: If smooth fails, use instant scroll
+      setTimeout(() => {
+        if (Math.abs(window.scrollY - offsetPosition) > 50) {
+          window.scrollTo(0, offsetPosition);
+        }
+      }, 1000);
+      
+    } catch (error) {
+      // Method 2: Fallback for older browsers
+      console.warn('Smooth scroll failed, using fallback:', error);
+      window.scrollTo(0, offsetPosition);
     }
   };
 
@@ -2450,7 +2479,24 @@ export default function Index() {
             }
         }
         whileTap={prefersReducedMotion ? {} : { scale: 0.9 }}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => {
+          console.log('Scroll to top clicked');
+          try {
+            window.scrollTo({ 
+              top: 0, 
+              behavior: "smooth" 
+            });
+            // Fallback for compatibility
+            setTimeout(() => {
+              if (window.scrollY > 100) {
+                window.scrollTo(0, 0);
+              }
+            }, 1000);
+          } catch (error) {
+            console.error('Scroll to top failed:', error);
+            window.scrollTo(0, 0);
+          }
+        }}
         style={{ willChange: "transform, opacity" }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
       >
